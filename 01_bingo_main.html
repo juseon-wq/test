@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
+<html lang="ko">
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>빙고 이벤트 메인 화면</title>
@@ -19,12 +20,8 @@
                     primary: "#1a237e",
                     "background-dark": "#050510",
                     accent: {
-                        pink: "#ec4899",
-                        gold: "#fbbf24",
-                        cyan: "#06b6d4",
-                        purple: "#a855f7",
-                        red: "#ef4444",
-                        green: "#22c55e"
+                        pink: "#ec4899", gold: "#fbbf24", cyan: "#06b6d4",
+                        purple: "#a855f7", red: "#ef4444", green: "#22c55e"
                     }
                 },
                 backgroundImage: {
@@ -35,411 +32,112 @@
     };
 </script>
 <style>
+    /* ✅ 핵심 수정: 고정 크기 1920x1080 제거 및 반응형 설정 */
     html, body {
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
+        width: 100%;
+        height: 100%;
         margin: 0;
         padding: 0;
+        overflow: hidden; /* 내부 스크롤이 필요하면 auto로 변경 */
     }
-    .bingo-cell {
-        transition: all 0.3s ease;
+    
+    /* 화면 비율 유지 (선택 사항: 16:9 비율 유지 시) */
+    .container-fixed {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
     }
+
+    .bingo-cell { transition: all 0.3s ease; }
     .bingo-cell:hover {
         transform: scale(1.05);
         box-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
     }
-    .bingo-cell.opened {
-        background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-    }
-    .bingo-cell.locked {
-        background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
-    }
-    .sparkle {
-        animation: sparkle 1.5s infinite;
-    }
+    .bingo-cell.opened { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+    .bingo-cell.locked { background: linear-gradient(135deg, #374151 0%, #1f2937 100%); }
+    
+    .sparkle { animation: sparkle 1.5s infinite; }
     @keyframes sparkle {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.5; }
     }
+
+    /* 모바일/작은 화면 대응을 위한 미세 조정 */
+    @media (max-width: 1200px) {
+        .bingo-grid { transform: scale(0.8); }
+        .right-panel { width: 350px !important; }
+    }
 </style>
 </head>
-<body class="bg-background-dark text-white font-body overflow-hidden flex flex-col select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+<body class="bg-background-dark text-white font-body bg-cosmic-gradient flex flex-col select-none">
 
-<!-- Header -->
-<header class="h-20 bg-black/40 backdrop-blur-sm border-b border-white/10 flex items-center justify-between px-6 z-50 shrink-0">
+<header class="h-16 md:h-20 bg-black/40 backdrop-blur-sm border-b border-white/10 flex items-center justify-between px-6 z-50 shrink-0">
     <div class="flex items-center space-x-4">
         <button class="bg-gradient-to-b from-pink-500 to-pink-700 rounded-md px-3 py-2 shadow-lg border-t border-pink-400">
             <span class="block text-xs font-bold leading-tight uppercase font-display">Game<br/>Menu</span>
         </button>
-        <div class="relative w-12 h-12 rounded-full border-2 border-gray-500 bg-gray-800 overflow-hidden shadow-md">
+        <div class="relative w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-gray-500 bg-gray-800 overflow-hidden shadow-md">
             <div class="w-full h-full bg-gradient-to-b from-gray-600 to-gray-800 flex items-center justify-center">
-                <span class="material-icons text-gray-400 text-2xl">person</span>
+                <span class="material-icons text-gray-400 text-xl md:text-2xl">person</span>
             </div>
-            <div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 rounded-full border border-black"></div>
+            <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border border-black"></div>
         </div>
-        <div class="relative flex items-center bg-black/60 rounded-full border border-yellow-600/50 pl-2 pr-10 py-1.5 h-11">
-            <span class="text-yellow-400 material-icons text-2xl mr-2">monetization_on</span>
-            <span class="text-yellow-400 font-bold font-display text-xl">596.3K</span>
-        </div>
-    </div>
-    <div class="flex items-center space-x-4">
-        <div class="text-center">
-            <span class="text-2xl font-display text-yellow-400">🎑 추석맞이 빙고 이벤트</span>
+        <div class="relative flex items-center bg-black/60 rounded-full border border-yellow-600/50 pl-2 pr-8 md:pr-10 py-1 h-9 md:h-11">
+            <span class="text-yellow-400 material-icons text-xl md:text-2xl mr-2">monetization_on</span>
+            <span class="text-yellow-400 font-bold font-display text-lg md:text-xl">596.3K</span>
         </div>
     </div>
+    <div class="hidden sm:block text-center">
+        <span class="text-xl md:text-2xl font-display text-yellow-400">🎑 추석맞이 빙고 이벤트</span>
+    </div>
     <div class="flex items-center space-x-4">
-        <button class="w-12 h-12 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center hover:bg-gray-700">
-            <span class="material-icons text-gray-300 text-2xl">close</span>
+        <button class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center hover:bg-gray-700">
+            <span class="material-icons text-gray-300">close</span>
         </button>
     </div>
 </header>
 
-<!-- Main Content -->
-<div class="flex-1 flex overflow-hidden">
-    <!-- Left Panel - Bingo Board -->
-    <div class="flex-1 flex flex-col items-center justify-center p-8">
-        <!-- Event Timer -->
-        <div class="mb-6 text-center">
-            <div class="bg-black/60 rounded-lg px-6 py-2 border border-yellow-600/50">
-                <span class="text-sm text-gray-400">이벤트 종료까지</span>
-                <span class="text-xl font-bold text-yellow-400 ml-2">13일 23:59:59</span>
+<div class="flex-1 flex overflow-hidden flex-col lg:flex-row">
+    <div class="flex-1 flex flex-col items-center justify-center p-4 md:p-8 overflow-y-auto">
+        <div class="mb-4 md:mb-6 text-center">
+            <div class="bg-black/60 rounded-lg px-4 md:px-6 py-2 border border-yellow-600/50">
+                <span class="text-xs md:text-sm text-gray-400">이벤트 종료까지</span>
+                <span class="text-lg md:text-xl font-bold text-yellow-400 ml-2">13일 23:59:59</span>
             </div>
         </div>
 
-        <!-- Bingo Board 5x5 -->
-        <div class="bg-gradient-to-b from-purple-900/80 to-indigo-900/80 rounded-2xl p-6 border-2 border-purple-500 shadow-[0_0_30px_rgba(168,85,247,0.4)]">
-            <div class="grid grid-cols-5 gap-3">
-                <!-- Row 1 -->
-                <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-green-400">
-                    <span class="material-icons text-white text-3xl">check_circle</span>
-                    <span class="text-xs text-white mt-1">500만</span>
+        <div class="bingo-grid bg-gradient-to-b from-purple-900/80 to-indigo-900/80 rounded-2xl p-4 md:p-6 border-2 border-purple-500 shadow-[0_0_30px_rgba(168,85,247,0.4)] transform origin-center">
+            <div class="grid grid-cols-5 gap-2 md:gap-3">
+                <div class="bingo-cell opened w-16 h-16 md:w-24 md:h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-green-400">
+                    <span class="material-icons text-white text-2xl md:text-3xl">check_circle</span>
+                    <span class="text-[10px] md:text-xs text-white mt-1">500만</span>
                 </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600 sparkle">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
                 </div>
-                <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-green-400">
-                    <span class="material-icons text-white text-3xl">check_circle</span>
-                    <span class="text-xs text-white mt-1">100만</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <!-- Row 2 -->
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-green-400">
-                    <span class="material-icons text-white text-3xl">check_circle</span>
-                    <span class="text-xs text-white mt-1">조각 5개</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600 sparkle">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-green-400">
-                    <span class="material-icons text-white text-3xl">check_circle</span>
-                    <span class="text-xs text-white mt-1">1000만</span>
-                </div>
-                <!-- Row 3 -->
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-green-400 bg-gradient-to-br from-yellow-500 to-orange-600">
-                    <span class="text-2xl">🎑</span>
-                    <span class="text-xs text-white mt-1">FREE</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <!-- Row 4 -->
-                <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-green-400">
-                    <span class="material-icons text-white text-3xl">check_circle</span>
-                    <span class="text-xs text-white mt-1">조각 3개</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600 sparkle">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <!-- Row 5 -->
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-                <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center cursor-pointer border-2 border-gray-600">
-                    <span class="material-icons text-yellow-400 text-3xl">help</span>
-                    <span class="text-xs text-gray-400 mt-1">???</span>
-                </div>
-            </div>
         </div>
 
-        <!-- Key & Open Count -->
-        <div class="mt-6 flex items-center space-x-8">
+        <div class="mt-4 md:mt-6 flex flex-wrap justify-center gap-4">
             <div class="flex items-center bg-black/60 rounded-lg px-4 py-2 border border-yellow-600/50">
-                <span class="material-icons text-yellow-400 text-3xl mr-2">vpn_key</span>
-                <div>
-                    <span class="text-sm text-gray-400">보유 열쇠</span>
-                    <span class="text-xl font-bold text-yellow-400 ml-2">3개</span>
-                </div>
+                <span class="material-icons text-yellow-400 text-2xl md:text-3xl mr-2">vpn_key</span>
+                <span class="text-sm text-gray-400">열쇠 <span class="text-lg md:text-xl font-bold text-yellow-400 ml-1">3개</span></span>
             </div>
             <div class="flex items-center bg-black/60 rounded-lg px-4 py-2 border border-cyan-600/50">
-                <span class="material-icons text-cyan-400 text-3xl mr-2">touch_app</span>
-                <div>
-                    <span class="text-sm text-gray-400">오늘 남은 횟수</span>
-                    <span class="text-xl font-bold text-cyan-400 ml-2">5/8</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bingo Line Rewards Progress -->
-        <div class="mt-6 bg-black/60 rounded-xl p-4 border border-purple-600/50 w-full max-w-xl">
-            <div class="text-center mb-3">
-                <span class="text-lg font-bold text-purple-300">빙고 라인 보상</span>
-            </div>
-            <div class="flex items-center justify-between">
-                <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-b from-green-500 to-green-700 border-2 border-green-300 flex items-center justify-center">
-                        <span class="material-icons text-white text-2xl">check</span>
-                    </div>
-                    <span class="text-xs text-green-400 mt-1">1줄</span>
-                </div>
-                <div class="flex-1 h-2 bg-gray-700 mx-2 rounded-full">
-                    <div class="h-full bg-gradient-to-r from-green-500 to-yellow-500 rounded-full" style="width: 50%"></div>
-                </div>
-                <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-b from-yellow-500 to-yellow-700 border-2 border-yellow-300 flex items-center justify-center sparkle">
-                        <span class="material-icons text-white text-2xl">card_giftcard</span>
-                    </div>
-                    <span class="text-xs text-yellow-400 mt-1">2줄</span>
-                </div>
-                <div class="flex-1 h-2 bg-gray-700 mx-2 rounded-full"></div>
-                <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 rounded-full bg-gray-700 border-2 border-gray-500 flex items-center justify-center">
-                        <span class="material-icons text-gray-400 text-2xl">card_giftcard</span>
-                    </div>
-                    <span class="text-xs text-gray-400 mt-1">3줄</span>
-                </div>
-                <div class="flex-1 h-2 bg-gray-700 mx-2 rounded-full"></div>
-                <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 rounded-full bg-gray-700 border-2 border-gray-500 flex items-center justify-center">
-                        <span class="material-icons text-gray-400 text-2xl">emoji_events</span>
-                    </div>
-                    <span class="text-xs text-gray-400 mt-1">4줄</span>
-                </div>
+                <span class="material-icons text-cyan-400 text-2xl md:text-3xl mr-2">touch_app</span>
+                <span class="text-sm text-gray-400">남은 횟수 <span class="text-lg md:text-xl font-bold text-cyan-400 ml-1">5/8</span></span>
             </div>
         </div>
     </div>
 
-    <!-- Right Panel - Mission List -->
-    <div class="w-[480px] bg-gradient-to-b from-slate-900/90 to-black/90 border-l border-white/10 flex flex-col">
+    <div class="right-panel w-full lg:w-[400px] xl:w-[480px] bg-gradient-to-b from-slate-900/90 to-black/90 border-l border-white/10 flex flex-col shrink-0">
         <div class="p-4 border-b border-white/10">
-            <h2 class="text-xl font-display text-yellow-400 flex items-center">
-                <span class="material-icons mr-2">assignment</span>
-                일일 미션
+            <h2 class="text-lg md:text-xl font-display text-yellow-400 flex items-center">
+                <span class="material-icons mr-2">assignment</span> 일일 미션
             </h2>
         </div>
-        
         <div class="flex-1 overflow-y-auto p-4 space-y-3">
-            <!-- Mission 1 - Completed -->
-            <div class="bg-gradient-to-r from-green-900/50 to-green-800/30 rounded-lg p-4 border border-green-500/50">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center">
-                        <span class="material-icons text-green-400 text-2xl mr-3">check_circle</span>
-                        <div>
-                            <div class="font-bold text-white">출석하기</div>
-                            <div class="text-sm text-green-300">완료!</div>
-                        </div>
-                    </div>
-                    <button class="bg-gray-600 text-gray-300 px-4 py-2 rounded-lg text-sm font-bold">
-                        받기 완료
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mission 2 - Ready to claim -->
-            <div class="bg-gradient-to-r from-yellow-900/50 to-orange-800/30 rounded-lg p-4 border border-yellow-500/50 sparkle">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center">
-                        <span class="material-icons text-yellow-400 text-2xl mr-3">emoji_events</span>
-                        <div>
-                            <div class="font-bold text-white">10판 플레이</div>
-                            <div class="text-sm text-yellow-300">10/10 완료!</div>
-                        </div>
-                    </div>
-                    <button class="bg-gradient-to-b from-yellow-400 to-yellow-600 text-black px-4 py-2 rounded-lg text-sm font-bold shadow-lg">
-                        받기
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mission 3 - In progress -->
-            <div class="bg-gradient-to-r from-blue-900/50 to-indigo-800/30 rounded-lg p-4 border border-blue-500/50">
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center">
-                        <span class="material-icons text-blue-400 text-2xl mr-3">sports_esports</span>
-                        <div>
-                            <div class="font-bold text-white">50판 플레이</div>
-                            <div class="text-sm text-blue-300">32/50</div>
-                        </div>
-                    </div>
-                    <button class="bg-gradient-to-b from-blue-500 to-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
-                        이동
-                    </button>
-                </div>
-                <div class="w-full bg-gray-700 rounded-full h-2">
-                    <div class="bg-gradient-to-r from-blue-400 to-cyan-400 h-2 rounded-full" style="width: 64%"></div>
-                </div>
-            </div>
-
-            <!-- Mission 4 - In progress -->
-            <div class="bg-gradient-to-r from-blue-900/50 to-indigo-800/30 rounded-lg p-4 border border-blue-500/50">
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center">
-                        <span class="material-icons text-blue-400 text-2xl mr-3">sports_esports</span>
-                        <div>
-                            <div class="font-bold text-white">100판 플레이</div>
-                            <div class="text-sm text-blue-300">32/100</div>
-                        </div>
-                    </div>
-                    <button class="bg-gradient-to-b from-blue-500 to-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
-                        이동
-                    </button>
-                </div>
-                <div class="w-full bg-gray-700 rounded-full h-2">
-                    <div class="bg-gradient-to-r from-blue-400 to-cyan-400 h-2 rounded-full" style="width: 32%"></div>
-                </div>
-            </div>
-
-            <!-- Mission 5 - In progress -->
-            <div class="bg-gradient-to-r from-blue-900/50 to-indigo-800/30 rounded-lg p-4 border border-blue-500/50">
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center">
-                        <span class="material-icons text-blue-400 text-2xl mr-3">sports_esports</span>
-                        <div>
-                            <div class="font-bold text-white">150판 플레이</div>
-                            <div class="text-sm text-blue-300">32/150</div>
-                        </div>
-                    </div>
-                    <button class="bg-gradient-to-b from-blue-500 to-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
-                        이동
-                    </button>
-                </div>
-                <div class="w-full bg-gray-700 rounded-full h-2">
-                    <div class="bg-gradient-to-r from-blue-400 to-cyan-400 h-2 rounded-full" style="width: 21%"></div>
-                </div>
-            </div>
-
-            <!-- Mission 6 - Win -->
-            <div class="bg-gradient-to-r from-purple-900/50 to-pink-800/30 rounded-lg p-4 border border-purple-500/50">
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center">
-                        <span class="material-icons text-purple-400 text-2xl mr-3">military_tech</span>
-                        <div>
-                            <div class="font-bold text-white">10승 달성</div>
-                            <div class="text-sm text-purple-300">7/10</div>
-                        </div>
-                    </div>
-                    <button class="bg-gradient-to-b from-purple-500 to-purple-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
-                        이동
-                    </button>
-                </div>
-                <div class="w-full bg-gray-700 rounded-full h-2">
-                    <div class="bg-gradient-to-r from-purple-400 to-pink-400 h-2 rounded-full" style="width: 70%"></div>
-                </div>
-            </div>
-
-            <!-- Mission 7 - Win -->
-            <div class="bg-gradient-to-r from-purple-900/50 to-pink-800/30 rounded-lg p-4 border border-purple-500/50">
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center">
-                        <span class="material-icons text-purple-400 text-2xl mr-3">military_tech</span>
-                        <div>
-                            <div class="font-bold text-white">30승 달성</div>
-                            <div class="text-sm text-purple-300">7/30</div>
-                        </div>
-                    </div>
-                    <button class="bg-gradient-to-b from-purple-500 to-purple-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
-                        이동
-                    </button>
-                </div>
-                <div class="w-full bg-gray-700 rounded-full h-2">
-                    <div class="bg-gradient-to-r from-purple-400 to-pink-400 h-2 rounded-full" style="width: 23%"></div>
-                </div>
-            </div>
-
-            <!-- Mission 8 - Consecutive wins -->
-            <div class="bg-gradient-to-r from-red-900/50 to-orange-800/30 rounded-lg p-4 border border-red-500/50">
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center">
-                        <span class="material-icons text-red-400 text-2xl mr-3">local_fire_department</span>
-                        <div>
-                            <div class="font-bold text-white">3연승 달성</div>
-                            <div class="text-sm text-red-300">1/3</div>
-                        </div>
-                    </div>
-                    <button class="bg-gradient-to-b from-red-500 to-red-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
-                        이동
-                    </button>
-                </div>
-                <div class="w-full bg-gray-700 rounded-full h-2">
-                    <div class="bg-gradient-to-r from-red-400 to-orange-400 h-2 rounded-full" style="width: 33%"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Info Button -->
-        <div class="p-4 border-t border-white/10">
-            <button class="w-full bg-gradient-to-b from-gray-700 to-gray-800 text-gray-300 py-3 rounded-lg font-bold flex items-center justify-center">
-                <span class="material-icons mr-2">info</span>
-                안내사항
-            </button>
+             <div class="text-gray-500 text-center text-sm italic py-10">미션 목록 영역...</div>
         </div>
     </div>
 </div>
-
-</body></html>
+</body>
+</html>
