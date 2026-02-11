@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>선물함 메시지</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Russo One"', 'sans-serif'],
+                    body: ['"Roboto"', 'sans-serif'],
+                },
+                colors: {
+                    primary: "#1a237e",
+                    "background-dark": "#050510",
+                    accent: {
+                        pink: "#ec4899",
+                        gold: "#fbbf24",
+                        cyan: "#06b6d4",
+                        purple: "#a855f7",
+                        red: "#ef4444",
+                        green: "#22c55e"
+                    }
+                },
+                backgroundImage: {
+                    'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+</style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden flex flex-col select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+
+<!-- Header -->
+<header class="h-20 bg-black/40 backdrop-blur-sm border-b border-white/10 flex items-center justify-between px-6 z-50 shrink-0">
+    <div class="flex items-center space-x-4">
+        <button class="bg-gradient-to-b from-pink-500 to-pink-700 rounded-md px-3 py-2 shadow-lg border-t border-pink-400">
+            <span class="block text-xs font-bold leading-tight uppercase font-display">Game<br/>Menu</span>
+        </button>
+        <div class="text-2xl font-display text-white">선물함</div>
+    </div>
+    <button class="w-12 h-12 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center hover:bg-gray-700">
+        <span class="material-icons text-gray-300 text-2xl">close</span>
+    </button>
+</header>
+
+<!-- Main Content -->
+<div class="flex-1 flex overflow-hidden">
+    <!-- Left Panel - Categories -->
+    <div class="w-64 bg-gradient-to-b from-slate-900/90 to-black/90 border-r border-white/10 p-4">
+        <div class="space-y-2">
+            <button class="w-full bg-gradient-to-r from-yellow-600 to-orange-600 rounded-lg py-3 px-4 text-left font-bold border border-yellow-400">
+                <span class="flex items-center">
+                    <span class="material-icons mr-2">inbox</span>
+                    전체
+                    <span class="ml-auto bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">5</span>
+                </span>
+            </button>
+            <button class="w-full bg-gray-800/60 rounded-lg py-3 px-4 text-left text-gray-400 hover:bg-gray-700/60">
+                <span class="flex items-center">
+                    <span class="material-icons mr-2">card_giftcard</span>
+                    이벤트 보상
+                    <span class="ml-auto bg-yellow-500 text-black text-xs px-2 py-0.5 rounded-full">3</span>
+                </span>
+            </button>
+            <button class="w-full bg-gray-800/60 rounded-lg py-3 px-4 text-left text-gray-400 hover:bg-gray-700/60">
+                <span class="flex items-center">
+                    <span class="material-icons mr-2">emoji_events</span>
+                    업적 보상
+                </span>
+            </button>
+            <button class="w-full bg-gray-800/60 rounded-lg py-3 px-4 text-left text-gray-400 hover:bg-gray-700/60">
+                <span class="flex items-center">
+                    <span class="material-icons mr-2">mail</span>
+                    시스템
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Right Panel - Gift List -->
+    <div class="flex-1 p-6 overflow-y-auto">
+        <!-- Header Actions -->
+        <div class="flex items-center justify-between mb-6">
+            <div class="text-lg text-gray-400">
+                총 <span class="text-yellow-400 font-bold">5</span>개의 선물
+            </div>
+            <button class="bg-gradient-to-b from-yellow-400 to-yellow-600 text-black px-6 py-2 rounded-lg font-bold">
+                전체 받기
+            </button>
+        </div>
+
+        <!-- Gift Items -->
+        <div class="space-y-4">
+            <!-- Bingo Event Reward 1 - Line Reward -->
+            <div class="bg-gradient-to-r from-purple-900/60 to-pink-900/40 rounded-xl p-5 border border-purple-500/50">
+                <div class="flex items-center">
+                    <!-- Icon -->
+                    <div class="w-16 h-16 bg-gradient-to-b from-purple-500 to-purple-700 rounded-xl flex items-center justify-center mr-4 border border-purple-400">
+                        <span class="text-3xl">🎑</span>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="flex-1">
+                        <div class="flex items-center mb-1">
+                            <span class="bg-purple-600 text-white text-xs px-2 py-0.5 rounded-full mr-2">빙고 이벤트</span>
+                            <span class="text-xs text-gray-400">2025.10.02 14:30</span>
+                        </div>
+                        <div class="text-lg font-bold text-white mb-1">
+                            추석맞이 빙고 이벤트 - 1줄 완성 보상
+                        </div>
+                        <div class="flex items-center text-yellow-400">
+                            <span class="material-icons text-xl mr-1">monetization_on</span>
+                            <span class="font-bold">골드 1,000만</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Action -->
+                    <button class="bg-gradient-to-b from-yellow-400 to-yellow-600 text-black px-6 py-3 rounded-lg font-bold shadow-lg">
+                        받기
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bingo Event Reward 2 - Cell Reward -->
+            <div class="bg-gradient-to-r from-yellow-900/60 to-orange-900/40 rounded-xl p-5 border border-yellow-500/50">
+                <div class="flex items-center">
+                    <div class="w-16 h-16 bg-gradient-to-b from-yellow-500 to-yellow-700 rounded-xl flex items-center justify-center mr-4 border border-yellow-400">
+                        <span class="material-icons text-white text-3xl">grid_view</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center mb-1">
+                            <span class="bg-yellow-600 text-white text-xs px-2 py-0.5 rounded-full mr-2">빙고 이벤트</span>
+                            <span class="text-xs text-gray-400">2025.10.02 14:28</span>
+                        </div>
+                        <div class="text-lg font-bold text-white mb-1">
+                            추석맞이 빙고 이벤트 - 빙고칸 오픈 보상
+                        </div>
+                        <div class="flex items-center text-yellow-400">
+                            <span class="material-icons text-xl mr-1">monetization_on</span>
+                            <span class="font-bold">골드 500만</span>
+                        </div>
+                    </div>
+                    <button class="bg-gradient-to-b from-yellow-400 to-yellow-600 text-black px-6 py-3 rounded-lg font-bold shadow-lg">
+                        받기
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bingo Event Reward 3 - Cell Reward with Item -->
+            <div class="bg-gradient-to-r from-green-900/60 to-emerald-900/40 rounded-xl p-5 border border-green-500/50">
+                <div class="flex items-center">
+                    <div class="w-16 h-16 bg-gradient-to-b from-green-500 to-green-700 rounded-xl flex items-center justify-center mr-4 border border-green-400">
+                        <span class="material-icons text-white text-3xl">grid_view</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center mb-1">
+                            <span class="bg-green-600 text-white text-xs px-2 py-0.5 rounded-full mr-2">빙고 이벤트</span>
+                            <span class="text-xs text-gray-400">2025.10.02 14:25</span>
+                        </div>
+                        <div class="text-lg font-bold text-white mb-1">
+                            추석맞이 빙고 이벤트 - 빙고칸 오픈 보상
+                        </div>
+                        <div class="flex items-center text-purple-400">
+                            <span class="material-icons text-xl mr-1">confirmation_number</span>
+                            <span class="font-bold">아바타 뽑기권 조각 5개</span>
+                        </div>
+                    </div>
+                    <button class="bg-gradient-to-b from-yellow-400 to-yellow-600 text-black px-6 py-3 rounded-lg font-bold shadow-lg">
+                        받기
+                    </button>
+                </div>
+            </div>
+
+            <!-- Already Received Item -->
+            <div class="bg-gray-800/40 rounded-xl p-5 border border-gray-600/50 opacity-60">
+                <div class="flex items-center">
+                    <div class="w-16 h-16 bg-gray-700 rounded-xl flex items-center justify-center mr-4 border border-gray-600">
+                        <span class="material-icons text-gray-400 text-3xl">grid_view</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center mb-1">
+                            <span class="bg-gray-600 text-gray-300 text-xs px-2 py-0.5 rounded-full mr-2">빙고 이벤트</span>
+                            <span class="text-xs text-gray-500">2025.10.02 12:10</span>
+                        </div>
+                        <div class="text-lg font-bold text-gray-400 mb-1">
+                            추석맞이 빙고 이벤트 - 빙고칸 오픈 보상
+                        </div>
+                        <div class="flex items-center text-gray-500">
+                            <span class="material-icons text-xl mr-1">monetization_on</span>
+                            <span class="font-bold">골드 100만</span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-600 text-gray-300 px-6 py-3 rounded-lg font-bold">
+                        받기 완료
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Message -->
+            <div class="bg-blue-900/40 rounded-xl p-5 border border-blue-500/50">
+                <div class="flex items-center">
+                    <div class="w-16 h-16 bg-gradient-to-b from-blue-500 to-blue-700 rounded-xl flex items-center justify-center mr-4 border border-blue-400">
+                        <span class="material-icons text-white text-3xl">campaign</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center mb-1">
+                            <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded-full mr-2">시스템</span>
+                            <span class="text-xs text-gray-400">2025.10.01 00:00</span>
+                        </div>
+                        <div class="text-lg font-bold text-white mb-1">
+                            추석맞이 빙고 이벤트 시작!
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            이벤트 기간: 2025.09.29 ~ 2025.10.12
+                        </div>
+                    </div>
+                    <button class="bg-gradient-to-b from-blue-400 to-blue-600 text-white px-6 py-3 rounded-lg font-bold">
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- UI Description Label -->
+<div class="absolute bottom-8 left-8 bg-black/80 rounded-lg px-6 py-4 border border-white/20">
+    <div class="text-lg font-bold text-yellow-400 mb-2">선물함 메시지</div>
+    <div class="text-sm text-gray-300 space-y-1">
+        <div>• 빙고 이벤트 보상은 선물함으로 지급</div>
+        <div>• 빙고칸 오픈 보상, 라인 완성 보상 구분 표시</div>
+        <div>• 이벤트 카테고리로 필터링 가능</div>
+        <div>• 전체 받기 기능 제공</div>
+    </div>
+</div>
+
+</body></html>

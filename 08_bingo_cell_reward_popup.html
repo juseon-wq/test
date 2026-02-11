@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>칸 오픈 보상 팝업</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Russo One"', 'sans-serif'],
+                    body: ['"Roboto"', 'sans-serif'],
+                },
+                colors: {
+                    primary: "#1a237e",
+                    "background-dark": "#050510",
+                    accent: {
+                        pink: "#ec4899",
+                        gold: "#fbbf24",
+                        cyan: "#06b6d4",
+                        purple: "#a855f7",
+                        red: "#ef4444",
+                        green: "#22c55e"
+                    }
+                },
+                backgroundImage: {
+                    'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    @keyframes bounce-in {
+        0% { transform: scale(0); opacity: 0; }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes coin-spin {
+        0% { transform: rotateY(0deg); }
+        100% { transform: rotateY(360deg); }
+    }
+    @keyframes glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.5); }
+        50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.8); }
+    }
+    @keyframes float-up {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-30px); opacity: 0; }
+    }
+    .bounce-in {
+        animation: bounce-in 0.5s ease-out;
+    }
+    .coin-spin {
+        animation: coin-spin 2s linear infinite;
+    }
+    .glow {
+        animation: glow 1.5s infinite;
+    }
+    .float-up {
+        animation: float-up 1.5s ease-out infinite;
+    }
+</style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden flex items-center justify-center select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+
+<!-- Dimmed Background -->
+<div class="absolute inset-0 bg-black/70"></div>
+
+<!-- Popup Container -->
+<div class="relative z-10 w-[480px] bg-gradient-to-b from-amber-900 to-yellow-950 rounded-3xl border-2 border-yellow-400 shadow-[0_0_60px_rgba(251,191,36,0.5)] overflow-hidden bounce-in">
+    
+    <!-- Floating Coins Effect -->
+    <div class="absolute top-20 left-8 text-2xl float-up">💰</div>
+    <div class="absolute top-24 right-12 text-xl float-up" style="animation-delay: 0.3s;">💰</div>
+    <div class="absolute top-16 left-1/3 text-lg float-up" style="animation-delay: 0.6s;">💰</div>
+    <div class="absolute top-28 right-1/3 text-xl float-up" style="animation-delay: 0.9s;">💰</div>
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-yellow-600 to-orange-600 py-4 text-center relative">
+        <div class="absolute -top-2 left-1/2 -translate-x-1/2 text-4xl">🎉</div>
+        <h2 class="text-2xl font-display text-white drop-shadow-lg mt-4">빙고칸 오픈!</h2>
+    </div>
+
+    <!-- Content -->
+    <div class="p-8 text-center">
+        <!-- Reward Icon -->
+        <div class="relative w-36 h-36 mx-auto mb-6">
+            <div class="absolute inset-0 bg-gradient-to-b from-yellow-400 to-yellow-600 rounded-full glow"></div>
+            <div class="absolute inset-3 bg-gradient-to-b from-yellow-500 to-amber-600 rounded-full flex items-center justify-center">
+                <span class="material-icons text-white text-7xl drop-shadow-lg coin-spin">monetization_on</span>
+            </div>
+        </div>
+
+        <!-- Reward Amount -->
+        <div class="mb-6">
+            <div class="text-lg text-yellow-200 mb-2">획득 보상</div>
+            <div class="text-4xl font-bold text-yellow-400 font-display">
+                골드 1,000만
+            </div>
+        </div>
+
+        <!-- Reward Grade Badge -->
+        <div class="inline-block bg-gradient-to-r from-purple-600 to-pink-600 rounded-full px-4 py-1 mb-6">
+            <span class="text-sm font-bold text-white">⭐ 2등급 보상</span>
+        </div>
+
+        <!-- Info Text -->
+        <div class="bg-black/40 rounded-xl p-4 mb-6 border border-yellow-600/30">
+            <div class="flex items-center justify-center text-gray-300">
+                <span class="material-icons text-yellow-400 mr-2">info</span>
+                <span class="text-sm">보상은 선물함으로 지급됩니다</span>
+            </div>
+        </div>
+
+        <!-- Next Action Info -->
+        <div class="bg-gradient-to-r from-cyan-900/50 to-blue-900/50 rounded-xl p-4 mb-6 border border-cyan-500/30">
+            <div class="flex items-center justify-center">
+                <span class="material-icons text-cyan-400 text-2xl mr-2">auto_awesome</span>
+                <span class="text-cyan-200">랜덤 보너스 칸이 추가로 오픈됩니다!</span>
+            </div>
+        </div>
+
+        <!-- Confirm Button -->
+        <a href="01_bingo_main.html" class="block w-full bg-gradient-to-b from-yellow-400 via-yellow-500 to-yellow-700 text-black py-4 rounded-xl text-xl font-bold shadow-lg hover:shadow-[0_0_30px_rgba(251,191,36,0.7)] transition-all text-center">
+            확인
+        </a>
+    </div>
+</div>
+
+<!-- UI Description Label -->
+<div class="absolute bottom-8 left-8 bg-black/80 rounded-lg px-6 py-4 border border-white/20">
+    <div class="text-lg font-bold text-yellow-400 mb-2">칸 오픈 보상 팝업</div>
+    <div class="text-sm text-gray-300 space-y-1">
+        <div>• 빙고칸 오픈 시 획득한 보상 표시</div>
+        <div>• 보상 등급에 따른 시각적 차별화</div>
+        <div>• 확인 버튼 클릭 후 랜덤 보너스 칸 오픈</div>
+        <div>• 보상은 선물함으로 지급</div>
+    </div>
+</div>
+
+</body></html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>인게임 빙고 미션 탭</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Russo One"', 'sans-serif'],
+                    body: ['"Roboto"', 'sans-serif'],
+                },
+                colors: {
+                    primary: "#1a237e",
+                    "background-dark": "#050510",
+                    accent: {
+                        pink: "#ec4899",
+                        gold: "#fbbf24",
+                        cyan: "#06b6d4",
+                        purple: "#a855f7",
+                        red: "#ef4444",
+                        green: "#22c55e"
+                    }
+                },
+                backgroundImage: {
+                    'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+</style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+
+<!-- Simulated Game Screen Background -->
+<div class="absolute inset-0 bg-gradient-to-b from-green-900 to-green-950">
+    <!-- Poker Table Simulation -->
+    <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-[1000px] h-[500px] bg-gradient-to-b from-green-700 to-green-800 rounded-[50%] border-8 border-amber-900 shadow-2xl flex items-center justify-center">
+            <div class="text-4xl text-green-600/50 font-display">POKER TABLE</div>
+        </div>
+    </div>
+</div>
+
+<!-- In-game Mission Panel - Left Side -->
+<div class="absolute left-4 top-1/2 -translate-y-1/2 w-[360px] bg-black/80 rounded-xl border border-white/20 overflow-hidden">
+    
+    <!-- Tab Header -->
+    <div class="flex border-b border-white/10">
+        <button class="flex-1 py-3 px-4 text-center bg-gray-800 text-gray-400 border-b-2 border-transparent hover:bg-gray-700">
+            <span class="text-sm font-bold">일일 업적</span>
+        </button>
+        <button class="flex-1 py-3 px-4 text-center bg-gray-800 text-gray-400 border-b-2 border-transparent hover:bg-gray-700">
+            <span class="text-sm font-bold">시즌 업적</span>
+        </button>
+        <button class="flex-1 py-3 px-4 text-center bg-gradient-to-b from-purple-600 to-purple-800 text-white border-b-2 border-yellow-400 relative">
+            <span class="text-sm font-bold">빙고 미션</span>
+            <div class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold border border-white">
+                3
+            </div>
+        </button>
+    </div>
+
+    <!-- Mission List -->
+    <div class="max-h-[500px] overflow-y-auto p-3 space-y-2">
+        
+        <!-- Mission - Ready to claim (Top) -->
+        <div class="bg-gradient-to-r from-yellow-900/60 to-orange-800/40 rounded-lg p-3 border border-yellow-500/50">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-b from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mr-3">
+                        <span class="material-icons text-white text-xl">check</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm">10판 플레이</div>
+                        <div class="text-xs text-yellow-300">10/10 완료!</div>
+                    </div>
+                </div>
+                <button class="bg-gradient-to-b from-yellow-400 to-yellow-600 text-black px-3 py-1.5 rounded-lg text-xs font-bold">
+                    받기
+                </button>
+            </div>
+        </div>
+
+        <!-- Mission - In progress -->
+        <div class="bg-gradient-to-r from-blue-900/40 to-indigo-800/30 rounded-lg p-3 border border-blue-500/30">
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-b from-blue-500 to-blue-700 rounded-full flex items-center justify-center mr-3">
+                        <span class="material-icons text-white text-xl">sports_esports</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm">50판 플레이</div>
+                        <div class="text-xs text-blue-300">32/50</div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                <div class="bg-gradient-to-r from-blue-400 to-cyan-400 h-1.5 rounded-full" style="width: 64%"></div>
+            </div>
+        </div>
+
+        <!-- Mission - In progress -->
+        <div class="bg-gradient-to-r from-blue-900/40 to-indigo-800/30 rounded-lg p-3 border border-blue-500/30">
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-b from-blue-500 to-blue-700 rounded-full flex items-center justify-center mr-3">
+                        <span class="material-icons text-white text-xl">sports_esports</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm">100판 플레이</div>
+                        <div class="text-xs text-blue-300">32/100</div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                <div class="bg-gradient-to-r from-blue-400 to-cyan-400 h-1.5 rounded-full" style="width: 32%"></div>
+            </div>
+        </div>
+
+        <!-- Mission - Win -->
+        <div class="bg-gradient-to-r from-purple-900/40 to-pink-800/30 rounded-lg p-3 border border-purple-500/30">
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-b from-purple-500 to-purple-700 rounded-full flex items-center justify-center mr-3">
+                        <span class="material-icons text-white text-xl">military_tech</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm">10승 달성</div>
+                        <div class="text-xs text-purple-300">7/10</div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                <div class="bg-gradient-to-r from-purple-400 to-pink-400 h-1.5 rounded-full" style="width: 70%"></div>
+            </div>
+        </div>
+
+        <!-- Mission - Consecutive wins -->
+        <div class="bg-gradient-to-r from-red-900/40 to-orange-800/30 rounded-lg p-3 border border-red-500/30">
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-b from-red-500 to-red-700 rounded-full flex items-center justify-center mr-3">
+                        <span class="material-icons text-white text-xl">local_fire_department</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm">3연승 달성</div>
+                        <div class="text-xs text-red-300">1/3</div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                <div class="bg-gradient-to-r from-red-400 to-orange-400 h-1.5 rounded-full" style="width: 33%"></div>
+            </div>
+        </div>
+
+        <!-- Completed Missions (Bottom) -->
+        <div class="border-t border-white/10 pt-2 mt-2">
+            <div class="text-xs text-gray-500 mb-2">완료된 미션</div>
+            
+            <div class="bg-gray-800/50 rounded-lg p-3 border border-gray-600/30 opacity-60">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center mr-3">
+                            <span class="material-icons text-gray-400 text-xl">check</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-400 text-sm">출석하기</div>
+                            <div class="text-xs text-gray-500">완료</div>
+                        </div>
+                    </div>
+                    <span class="text-xs text-gray-500 bg-gray-700 px-2 py-1 rounded">받기 완료</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Count Footer -->
+    <div class="p-3 border-t border-white/10 bg-black/40">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <span class="material-icons text-yellow-400 text-xl mr-2">vpn_key</span>
+                <span class="text-sm text-gray-300">보유 열쇠</span>
+            </div>
+            <span class="text-lg font-bold text-yellow-400">3개</span>
+        </div>
+    </div>
+</div>
+
+<!-- UI Description Label -->
+<div class="absolute bottom-8 right-8 bg-black/80 rounded-lg px-6 py-4 border border-white/20">
+    <div class="text-lg font-bold text-purple-400 mb-2">인게임 빙고 미션 탭</div>
+    <div class="text-sm text-gray-300 space-y-1">
+        <div>• 인게임 업적 리스트 옆에 "빙고 미션" 탭 추가</div>
+        <div>• 완료된 미션은 하단으로 이동</div>
+        <div>• 보상 수령 가능한 미션은 상단에 노출</div>
+        <div>• 기존 일일업적/시즌업적과 유사한 방식</div>
+    </div>
+</div>
+
+</body></html>

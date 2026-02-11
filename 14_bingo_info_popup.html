@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>안내사항 팝업</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Russo One"', 'sans-serif'],
+                    body: ['"Roboto"', 'sans-serif'],
+                },
+                colors: {
+                    primary: "#1a237e",
+                    "background-dark": "#050510",
+                    accent: {
+                        pink: "#ec4899",
+                        gold: "#fbbf24",
+                        cyan: "#06b6d4",
+                        purple: "#a855f7",
+                        red: "#ef4444",
+                        green: "#22c55e"
+                    }
+                },
+                backgroundImage: {
+                    'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    @keyframes fade-in {
+        0% { opacity: 0; transform: scale(0.95); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+    .fade-in {
+        animation: fade-in 0.3s ease-out;
+    }
+</style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden flex items-center justify-center select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+
+<!-- Dimmed Background -->
+<div class="absolute inset-0 bg-black/70"></div>
+
+<!-- Popup Container -->
+<div class="relative z-10 w-[700px] max-h-[800px] bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl border border-gray-600 shadow-2xl overflow-hidden fade-in">
+    
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-gray-700 to-gray-800 py-4 px-6 flex items-center justify-between border-b border-gray-600 sticky top-0 z-10">
+        <h2 class="text-xl font-bold text-white flex items-center">
+            <span class="material-icons text-yellow-400 mr-2">info</span>
+            빙고 이벤트 안내사항
+        </h2>
+        <a href="01_bingo_main.html" class="w-10 h-10 rounded-full bg-gray-600 flex items-center justify-center hover:bg-gray-500">
+            <span class="material-icons text-white">close</span>
+        </a>
+    </div>
+
+    <!-- Content -->
+    <div class="p-6 overflow-y-auto max-h-[680px]">
+        
+        <!-- Event Period -->
+        <div class="bg-gradient-to-r from-yellow-900/40 to-orange-900/30 rounded-xl p-5 mb-6 border border-yellow-500/30">
+            <div class="flex items-center mb-3">
+                <span class="material-icons text-yellow-400 mr-2">event</span>
+                <span class="text-lg font-bold text-yellow-400">이벤트 기간</span>
+            </div>
+            <div class="text-white text-lg">
+                2025년 9월 29일 00:00 ~ 2025년 10월 12일 23:59
+            </div>
+        </div>
+
+        <!-- How to Play -->
+        <div class="bg-black/40 rounded-xl p-5 mb-6 border border-blue-500/30">
+            <div class="flex items-center mb-4">
+                <span class="material-icons text-blue-400 mr-2">help_outline</span>
+                <span class="text-lg font-bold text-blue-400">참여 방법</span>
+            </div>
+            <div class="space-y-3 text-gray-300">
+                <div class="flex items-start">
+                    <span class="bg-blue-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-3 mt-0.5 shrink-0">1</span>
+                    <span>일일 미션을 완료하여 <span class="text-yellow-400 font-bold">빙고 오픈 열쇠</span>를 획득하세요.</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="bg-blue-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-3 mt-0.5 shrink-0">2</span>
+                    <span>열쇠를 사용하여 빙고판의 칸을 오픈하면 <span class="text-yellow-400 font-bold">개별 보상</span>을 획득합니다.</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="bg-blue-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-3 mt-0.5 shrink-0">3</span>
+                    <span>칸을 오픈하면 <span class="text-cyan-400 font-bold">랜덤으로 1칸이 추가 오픈</span>됩니다.</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="bg-blue-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-3 mt-0.5 shrink-0">4</span>
+                    <span>빙고 라인을 완성하면 <span class="text-green-400 font-bold">라인 보상</span>을 추가로 획득합니다.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Notes -->
+        <div class="bg-black/40 rounded-xl p-5 mb-6 border border-red-500/30">
+            <div class="flex items-center mb-4">
+                <span class="material-icons text-red-400 mr-2">warning</span>
+                <span class="text-lg font-bold text-red-400">주의사항</span>
+            </div>
+            <ul class="space-y-3 text-gray-300">
+                <li class="flex items-start">
+                    <span class="material-icons text-red-400 text-sm mr-2 mt-1">circle</span>
+                    <span>이벤트 내용은 내부사정에 따라 통보없이 변경될 수 있으며, 비정상적인 방법으로 참여하실 경우 제재될 수 있습니다.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-red-400 text-sm mr-2 mt-1">circle</span>
+                    <span>판수 미션의 경우 <span class="text-yellow-400">친구/자유/포커칩/비기너 채널은 제외</span>됩니다.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-red-400 text-sm mr-2 mt-1">circle</span>
+                    <span><span class="text-yellow-400">3인 이상 게임</span>에서 <span class="text-yellow-400">삥 이상 베팅</span>을 진행한 게임만 판수로 인정됩니다.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-red-400 text-sm mr-2 mt-1">circle</span>
+                    <span>게임 결과를 확인하지 않고 게임방에서 나가면 판수가 체크되지 않습니다.</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Reward Info -->
+        <div class="bg-black/40 rounded-xl p-5 mb-6 border border-purple-500/30">
+            <div class="flex items-center mb-4">
+                <span class="material-icons text-purple-400 mr-2">card_giftcard</span>
+                <span class="text-lg font-bold text-purple-400">보상 안내</span>
+            </div>
+            <ul class="space-y-3 text-gray-300">
+                <li class="flex items-start">
+                    <span class="material-icons text-purple-400 text-sm mr-2 mt-1">circle</span>
+                    <span>보상은 <span class="text-yellow-400">선물함</span>으로 지급됩니다.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-purple-400 text-sm mr-2 mt-1">circle</span>
+                    <span>미션은 <span class="text-cyan-400">매일 자정(00:00)</span> 초기화됩니다.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-purple-400 text-sm mr-2 mt-1">circle</span>
+                    <span>하루 최대 <span class="text-yellow-400">8회</span> 빙고칸 오픈 가능 (보너스 포함 총 16회)</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Reset Conditions -->
+        <div class="bg-black/40 rounded-xl p-5 border border-cyan-500/30">
+            <div class="flex items-center mb-4">
+                <span class="material-icons text-cyan-400 mr-2">autorenew</span>
+                <span class="text-lg font-bold text-cyan-400">빙고판 초기화 조건</span>
+            </div>
+            <ul class="space-y-3 text-gray-300">
+                <li class="flex items-start">
+                    <span class="material-icons text-cyan-400 text-sm mr-2 mt-1">circle</span>
+                    <span>빙고 라인 <span class="text-green-400 font-bold">4줄을 완성</span>하여 모든 라인 보상을 획득한 경우</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-cyan-400 text-sm mr-2 mt-1">circle</span>
+                    <span>빙고 오픈 횟수를 <span class="text-yellow-400 font-bold">모두 사용</span>한 경우 (랜덤 포함 총 16회)</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-cyan-400 text-sm mr-2 mt-1">circle</span>
+                    <span>남은 횟수가 있으나 일일 미션을 모두 완료한 경우, 다음날 미션 초기화 후 이어서 진행 가능</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="p-4 border-t border-gray-700 bg-gray-800/50">
+        <a href="01_bingo_main.html" class="block w-full bg-gradient-to-b from-yellow-400 via-yellow-500 to-yellow-700 text-black py-4 rounded-xl text-lg font-bold shadow-lg hover:shadow-[0_0_20px_rgba(251,191,36,0.5)] transition-all text-center">
+            확인
+        </a>
+    </div>
+</div>
+
+<!-- UI Description Label -->
+<div class="absolute bottom-8 left-8 bg-black/80 rounded-lg px-6 py-4 border border-white/20">
+    <div class="text-lg font-bold text-gray-400 mb-2">안내사항 팝업</div>
+    <div class="text-sm text-gray-300 space-y-1">
+        <div>• 이벤트 기간 및 참여 방법 안내</div>
+        <div>• 주의사항 및 제외 조건 명시</div>
+        <div>• 보상 지급 방식 안내</div>
+        <div>• 빙고판 초기화 조건 설명</div>
+    </div>
+</div>
+
+</body></html>

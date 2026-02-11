@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>빙고칸 오픈 연출</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Russo One"', 'sans-serif'],
+                    body: ['"Roboto"', 'sans-serif'],
+                },
+                colors: {
+                    primary: "#1a237e",
+                    "background-dark": "#050510",
+                    accent: {
+                        pink: "#ec4899",
+                        gold: "#fbbf24",
+                        cyan: "#06b6d4",
+                        purple: "#a855f7",
+                        red: "#ef4444",
+                        green: "#22c55e"
+                    }
+                },
+                backgroundImage: {
+                    'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    @keyframes flip {
+        0% { transform: perspective(400px) rotateY(0deg); }
+        50% { transform: perspective(400px) rotateY(90deg); }
+        100% { transform: perspective(400px) rotateY(0deg); }
+    }
+    @keyframes glow-burst {
+        0% { box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
+        50% { box-shadow: 0 0 60px rgba(251, 191, 36, 0.8); }
+        100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); }
+    }
+    @keyframes particle {
+        0% { transform: translate(0, 0) scale(1); opacity: 1; }
+        100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+    @keyframes sparkle-burst {
+        0%, 100% { opacity: 0; transform: scale(0); }
+        50% { opacity: 1; transform: scale(1); }
+    }
+    .flip-animation {
+        animation: flip 0.8s ease-in-out;
+    }
+    .glow-burst {
+        animation: glow-burst 1s ease-out;
+    }
+    .particle {
+        animation: particle 1s ease-out forwards;
+    }
+    .sparkle-burst {
+        animation: sparkle-burst 0.6s ease-out;
+    }
+    .bingo-cell {
+        transition: all 0.3s ease;
+    }
+    .bingo-cell.opened {
+        background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    }
+    .bingo-cell.locked {
+        background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+    }
+    .bingo-cell.opening {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    }
+</style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden flex items-center justify-center select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+
+<!-- Dimmed Background -->
+<div class="absolute inset-0 bg-black/50"></div>
+
+<!-- Bingo Board with Opening Animation -->
+<div class="relative z-10">
+    <div class="bg-gradient-to-b from-purple-900/80 to-indigo-900/80 rounded-2xl p-6 border-2 border-purple-500 shadow-[0_0_30px_rgba(168,85,247,0.4)]">
+        <div class="grid grid-cols-5 gap-3">
+            <!-- Row 1 -->
+            <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-green-400">
+                <span class="material-icons text-white text-3xl">check_circle</span>
+                <span class="text-xs text-white mt-1">500만</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-green-400">
+                <span class="material-icons text-white text-3xl">check_circle</span>
+                <span class="text-xs text-white mt-1">100만</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            
+            <!-- Row 2 -->
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            
+            <!-- OPENING CELL - Main Animation -->
+            <div class="bingo-cell opening w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-yellow-400 flip-animation glow-burst relative overflow-visible">
+                <!-- Particle Effects -->
+                <div class="absolute w-3 h-3 bg-yellow-400 rounded-full particle" style="--tx: -40px; --ty: -40px;"></div>
+                <div class="absolute w-3 h-3 bg-yellow-400 rounded-full particle" style="--tx: 40px; --ty: -40px; animation-delay: 0.1s;"></div>
+                <div class="absolute w-3 h-3 bg-yellow-400 rounded-full particle" style="--tx: -40px; --ty: 40px; animation-delay: 0.2s;"></div>
+                <div class="absolute w-3 h-3 bg-yellow-400 rounded-full particle" style="--tx: 40px; --ty: 40px; animation-delay: 0.3s;"></div>
+                <div class="absolute w-2 h-2 bg-white rounded-full particle" style="--tx: 0px; --ty: -50px; animation-delay: 0.15s;"></div>
+                <div class="absolute w-2 h-2 bg-white rounded-full particle" style="--tx: 50px; --ty: 0px; animation-delay: 0.25s;"></div>
+                
+                <!-- Sparkle Effects -->
+                <div class="absolute -top-4 -left-4 text-2xl sparkle-burst">✨</div>
+                <div class="absolute -top-4 -right-4 text-2xl sparkle-burst" style="animation-delay: 0.2s;">✨</div>
+                <div class="absolute -bottom-4 -left-4 text-2xl sparkle-burst" style="animation-delay: 0.4s;">✨</div>
+                <div class="absolute -bottom-4 -right-4 text-2xl sparkle-burst" style="animation-delay: 0.6s;">✨</div>
+                
+                <span class="material-icons text-white text-3xl">card_giftcard</span>
+                <span class="text-xs text-white mt-1 font-bold">1000만!</span>
+            </div>
+            
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-green-400">
+                <span class="material-icons text-white text-3xl">check_circle</span>
+                <span class="text-xs text-white mt-1">1000만</span>
+            </div>
+            
+            <!-- Row 3 -->
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-green-400 bg-gradient-to-br from-yellow-500 to-orange-600">
+                <span class="text-2xl">🎑</span>
+                <span class="text-xs text-white mt-1">FREE</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            
+            <!-- Row 4 -->
+            <div class="bingo-cell opened w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-green-400">
+                <span class="material-icons text-white text-3xl">check_circle</span>
+                <span class="text-xs text-white mt-1">조각 3개</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            
+            <!-- Row 5 -->
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+            <div class="bingo-cell locked w-24 h-24 rounded-lg flex flex-col items-center justify-center border-2 border-gray-600">
+                <span class="material-icons text-yellow-400 text-3xl">help</span>
+                <span class="text-xs text-gray-400 mt-1">???</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Animation State Indicator -->
+    <div class="mt-6 text-center">
+        <a href="08_bingo_cell_reward_popup.html" class="inline-block bg-gradient-to-r from-yellow-600 to-orange-600 rounded-lg px-6 py-3 border border-yellow-400 cursor-pointer hover:brightness-110">
+            <span class="text-xl font-bold text-white">🎉 빙고칸 오픈 중! (클릭하여 보상 확인) 🎉</span>
+        </a>
+    </div>
+</div>
+
+<!-- UI Description Label -->
+<div class="absolute bottom-8 left-8 bg-black/80 rounded-lg px-6 py-4 border border-white/20">
+    <div class="text-lg font-bold text-yellow-400 mb-2">빙고칸 오픈 연출</div>
+    <div class="text-sm text-gray-300 space-y-1">
+        <div>• 유저가 빙고칸 선택 시 플립 애니메이션 재생</div>
+        <div>• 파티클 및 반짝이 효과로 시각적 피드백</div>
+        <div>• 오픈 완료 후 보상 획득 팝업 노출</div>
+        <div>• 이후 랜덤 1칸 추가 오픈 연출</div>
+    </div>
+</div>
+
+</body></html>

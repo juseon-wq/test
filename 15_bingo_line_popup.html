@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>빙고 라인 완성 팝업</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Russo One"', 'sans-serif'],
+                    body: ['"Roboto"', 'sans-serif'],
+                },
+                colors: {
+                    primary: "#1a237e",
+                    "background-dark": "#050510",
+                    accent: {
+                        pink: "#ec4899",
+                        gold: "#fbbf24",
+                        cyan: "#06b6d4",
+                        purple: "#a855f7",
+                        red: "#ef4444",
+                        green: "#22c55e"
+                    }
+                },
+                backgroundImage: {
+                    'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    @keyframes celebrate {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    @keyframes glow-pulse {
+        0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.5); }
+        50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.9); }
+    }
+    @keyframes confetti-fall {
+        0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .celebrate { animation: celebrate 0.5s ease-in-out infinite; }
+    .bounce { animation: bounce 1s ease-in-out infinite; }
+    .glow-pulse { animation: glow-pulse 1.5s ease-in-out infinite; }
+    .confetti { animation: confetti-fall 3s linear infinite; }
+</style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden flex items-center justify-center select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+
+<!-- Dimmed Background -->
+<div class="absolute inset-0 bg-black/70"></div>
+
+<!-- Confetti Effects -->
+<div class="absolute top-0 left-[10%] text-4xl confetti" style="animation-delay: 0s;">🎊</div>
+<div class="absolute top-0 left-[20%] text-3xl confetti" style="animation-delay: 0.3s;">✨</div>
+<div class="absolute top-0 left-[30%] text-4xl confetti" style="animation-delay: 0.6s;">🎉</div>
+<div class="absolute top-0 left-[40%] text-3xl confetti" style="animation-delay: 0.9s;">⭐</div>
+<div class="absolute top-0 left-[50%] text-4xl confetti" style="animation-delay: 1.2s;">🎊</div>
+<div class="absolute top-0 left-[60%] text-3xl confetti" style="animation-delay: 1.5s;">✨</div>
+<div class="absolute top-0 left-[70%] text-4xl confetti" style="animation-delay: 1.8s;">🎉</div>
+<div class="absolute top-0 left-[80%] text-3xl confetti" style="animation-delay: 2.1s;">⭐</div>
+<div class="absolute top-0 left-[90%] text-4xl confetti" style="animation-delay: 2.4s;">🎊</div>
+
+<!-- Main Popup -->
+<div class="relative z-10 bg-gradient-to-b from-purple-900/95 to-indigo-900/95 rounded-3xl p-12 border-4 border-yellow-400 shadow-[0_0_50px_rgba(251,191,36,0.5)] max-w-2xl text-center glow-pulse">
+    
+    <!-- Close Button -->
+    <a href="01_bingo_main.html" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center hover:bg-gray-700">
+        <span class="material-icons text-gray-300 text-xl">close</span>
+    </a>
+    
+    <!-- Celebration Icon -->
+    <div class="text-8xl mb-6 celebrate">🎊</div>
+    
+    <!-- Title -->
+    <h1 class="text-5xl font-display text-yellow-400 mb-4 drop-shadow-[0_0_10px_rgba(251,191,36,0.8)]">
+        빙고 라인 완성!
+    </h1>
+    
+    <!-- Line Count -->
+    <div class="text-3xl text-green-300 mb-8 bounce">
+        <span class="text-6xl font-bold text-white">2</span>줄 완성!
+    </div>
+    
+    <!-- Reward Display -->
+    <div class="bg-black/50 rounded-2xl p-6 mb-8 border border-yellow-500/50">
+        <div class="text-lg text-gray-400 mb-2">획득 보상</div>
+        <div class="flex items-center justify-center space-x-4">
+            <div class="flex items-center">
+                <span class="material-icons text-yellow-400 text-4xl mr-2">monetization_on</span>
+                <span class="text-4xl font-bold text-yellow-400">1,000만</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Buttons -->
+    <div class="flex justify-center space-x-4">
+        <a href="10_bingo_line_reward_popup.html" class="bg-gradient-to-b from-green-500 to-green-700 text-white px-10 py-4 rounded-xl font-bold text-xl shadow-lg hover:brightness-110 transition-all border-2 border-green-300">
+            <span class="material-icons mr-2 align-middle">card_giftcard</span>
+            보상 받기
+        </a>
+        <a href="01_bingo_main.html" class="bg-gradient-to-b from-gray-600 to-gray-800 text-white px-10 py-4 rounded-xl font-bold text-xl shadow-lg hover:brightness-110 transition-all border-2 border-gray-500">
+            빙고판으로
+        </a>
+    </div>
+</div>
+
+<!-- UI Description Label -->
+<div class="absolute bottom-8 left-8 bg-black/80 rounded-lg px-6 py-4 border border-white/20">
+    <div class="text-lg font-bold text-green-400 mb-2">빙고 라인 완성 팝업 (Scene 15)</div>
+    <div class="text-sm text-gray-300 space-y-1">
+        <div>• 빙고 라인 완성 시 표시되는 축하 팝업</div>
+        <div>• 완성된 라인 수와 보상 정보 표시</div>
+        <div>• "보상 받기" 클릭 시 보상 획득 팝업으로 이동</div>
+        <div>• "빙고판으로" 클릭 시 메인 화면으로 복귀</div>
+    </div>
+</div>
+
+</body></html>

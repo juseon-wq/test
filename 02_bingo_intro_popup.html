@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>빙고 이벤트 안내 팝업</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Russo One"', 'sans-serif'],
+                    body: ['"Roboto"', 'sans-serif'],
+                },
+                colors: {
+                    primary: "#1a237e",
+                    "background-dark": "#050510",
+                    accent: {
+                        pink: "#ec4899",
+                        gold: "#fbbf24",
+                        cyan: "#06b6d4",
+                        purple: "#a855f7",
+                        red: "#ef4444",
+                        green: "#22c55e"
+                    }
+                },
+                backgroundImage: {
+                    'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+    .float-animation {
+        animation: float 3s ease-in-out infinite;
+    }
+</style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden flex items-center justify-center select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+
+<!-- Dimmed Background -->
+<div class="absolute inset-0 bg-black/70"></div>
+
+<!-- Popup Container -->
+<div class="relative z-10 w-[800px] bg-gradient-to-b from-purple-900 to-indigo-950 rounded-3xl border-2 border-purple-400 shadow-[0_0_60px_rgba(168,85,247,0.5)] overflow-hidden">
+    
+    <!-- Close Button -->
+    <a href="01_bingo_main.html" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 border border-white/20 flex items-center justify-center hover:bg-black/70 z-20">
+        <span class="material-icons text-white">close</span>
+    </a>
+
+    <!-- Header Banner -->
+    <div class="relative h-64 bg-gradient-to-b from-yellow-600 via-orange-500 to-red-600 flex items-center justify-center overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-4 left-8 text-6xl float-animation">🎑</div>
+        <div class="absolute top-8 right-12 text-5xl float-animation" style="animation-delay: 0.5s;">🌕</div>
+        <div class="absolute bottom-4 left-16 text-4xl float-animation" style="animation-delay: 1s;">🍂</div>
+        <div class="absolute bottom-8 right-8 text-4xl float-animation" style="animation-delay: 1.5s;">🎁</div>
+        
+        <!-- Title -->
+        <div class="text-center z-10">
+            <div class="text-5xl font-display text-white drop-shadow-lg mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                🎑 추석맞이 빙고 이벤트 🎑
+            </div>
+            <div class="text-xl text-yellow-100">
+                2025.09.29 ~ 2025.10.12
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="p-8">
+        <!-- Event Description -->
+        <div class="text-center mb-8">
+            <p class="text-xl text-gray-200 leading-relaxed">
+                추석 연휴를 맞아 특별한 빙고 이벤트가 시작됩니다!<br/>
+                미션을 완료하고 빙고판을 열어 <span class="text-yellow-400 font-bold">풍성한 보상</span>을 받아가세요!
+            </p>
+        </div>
+
+        <!-- How to Play -->
+        <div class="bg-black/40 rounded-xl p-6 mb-6 border border-purple-500/30">
+            <h3 class="text-xl font-bold text-yellow-400 mb-4 flex items-center">
+                <span class="material-icons mr-2">help_outline</span>
+                참여 방법
+            </h3>
+            <div class="grid grid-cols-3 gap-6">
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-b from-blue-500 to-blue-700 rounded-full flex items-center justify-center mb-3 border-2 border-blue-300">
+                        <span class="material-icons text-white text-4xl">assignment</span>
+                    </div>
+                    <div class="text-lg font-bold text-white mb-1">1. 미션 수행</div>
+                    <div class="text-sm text-gray-400">일일 미션을 완료하세요</div>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-b from-yellow-500 to-yellow-700 rounded-full flex items-center justify-center mb-3 border-2 border-yellow-300">
+                        <span class="material-icons text-white text-4xl">vpn_key</span>
+                    </div>
+                    <div class="text-lg font-bold text-white mb-1">2. 열쇠 획득</div>
+                    <div class="text-sm text-gray-400">빙고 오픈 열쇠를 받으세요</div>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-b from-green-500 to-green-700 rounded-full flex items-center justify-center mb-3 border-2 border-green-300">
+                        <span class="material-icons text-white text-4xl">grid_view</span>
+                    </div>
+                    <div class="text-lg font-bold text-white mb-1">3. 빙고 오픈</div>
+                    <div class="text-sm text-gray-400">칸을 열어 보상을 획득!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rewards Preview -->
+        <div class="bg-black/40 rounded-xl p-6 mb-6 border border-yellow-500/30">
+            <h3 class="text-xl font-bold text-yellow-400 mb-4 flex items-center">
+                <span class="material-icons mr-2">card_giftcard</span>
+                빙고 라인 보상
+            </h3>
+            <div class="flex justify-around">
+                <div class="text-center">
+                    <div class="text-3xl mb-2">🎁</div>
+                    <div class="text-sm text-gray-400">1줄 완성</div>
+                    <div class="text-yellow-400 font-bold">골드 1,000만</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl mb-2">🎁🎁</div>
+                    <div class="text-sm text-gray-400">2줄 완성</div>
+                    <div class="text-yellow-400 font-bold">골드 3,000만</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl mb-2">🎁🎁🎁</div>
+                    <div class="text-sm text-gray-400">3줄 완성</div>
+                    <div class="text-yellow-400 font-bold">골드 5,000만</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl mb-2">🏆</div>
+                    <div class="text-sm text-gray-400">4줄 완성</div>
+                    <div class="text-yellow-400 font-bold">골드 1억 + 특별 보상</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Button -->
+        <a href="01_bingo_main.html" class="block w-full bg-gradient-to-b from-yellow-400 via-yellow-500 to-yellow-700 text-black py-4 rounded-xl text-xl font-bold shadow-[0_0_20px_rgba(251,191,36,0.5)] hover:shadow-[0_0_30px_rgba(251,191,36,0.7)] transition-all text-center">
+            <span class="flex items-center justify-center">
+                <span class="material-icons mr-2">play_arrow</span>
+                자세히 보기
+            </span>
+        </a>
+
+        <!-- Don't show again checkbox -->
+        <div class="mt-4 text-center">
+            <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded border-gray-500 bg-gray-700 text-yellow-500 focus:ring-yellow-500">
+                <span class="ml-2 text-sm text-gray-400">오늘 하루 보지 않기</span>
+            </label>
+        </div>
+    </div>
+</div>
+
+</body></html>

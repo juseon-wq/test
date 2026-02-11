@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>열쇠 획득 팝업</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Russo One"', 'sans-serif'],
+                    body: ['"Roboto"', 'sans-serif'],
+                },
+                colors: {
+                    primary: "#1a237e",
+                    "background-dark": "#050510",
+                    accent: {
+                        pink: "#ec4899",
+                        gold: "#fbbf24",
+                        cyan: "#06b6d4",
+                        purple: "#a855f7",
+                        red: "#ef4444",
+                        green: "#22c55e"
+                    }
+                },
+                backgroundImage: {
+                    'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    @keyframes bounce-in {
+        0% { transform: scale(0); opacity: 0; }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes glow-pulse {
+        0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.5); }
+        50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.8); }
+    }
+    @keyframes sparkle {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(1.2); }
+    }
+    .bounce-in {
+        animation: bounce-in 0.5s ease-out;
+    }
+    .glow-pulse {
+        animation: glow-pulse 1.5s infinite;
+    }
+    .sparkle {
+        animation: sparkle 1s infinite;
+    }
+</style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden flex items-center justify-center select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+
+<!-- Dimmed Background -->
+<div class="absolute inset-0 bg-black/70"></div>
+
+<!-- Popup Container -->
+<div class="relative z-10 w-[500px] bg-gradient-to-b from-yellow-900 to-amber-950 rounded-3xl border-2 border-yellow-400 shadow-[0_0_60px_rgba(251,191,36,0.5)] overflow-hidden bounce-in">
+    
+    <!-- Sparkle Effects -->
+    <div class="absolute top-8 left-8 text-2xl sparkle">✨</div>
+    <div class="absolute top-12 right-12 text-xl sparkle" style="animation-delay: 0.3s;">✨</div>
+    <div class="absolute bottom-20 left-12 text-xl sparkle" style="animation-delay: 0.6s;">✨</div>
+    <div class="absolute bottom-24 right-8 text-2xl sparkle" style="animation-delay: 0.9s;">✨</div>
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-yellow-600 to-orange-600 py-4 text-center">
+        <h2 class="text-2xl font-display text-white drop-shadow-lg">미션 완료!</h2>
+    </div>
+
+    <!-- Content -->
+    <div class="p-8 text-center">
+        <!-- Mission Info -->
+        <div class="mb-6">
+            <div class="text-lg text-yellow-200 mb-2">완료한 미션</div>
+            <div class="bg-black/40 rounded-lg px-4 py-3 border border-yellow-600/50">
+                <span class="text-xl font-bold text-white">10판 플레이</span>
+            </div>
+        </div>
+
+        <!-- Key Icon -->
+        <div class="relative w-32 h-32 mx-auto mb-6">
+            <div class="absolute inset-0 bg-gradient-to-b from-yellow-400 to-yellow-600 rounded-full glow-pulse"></div>
+            <div class="absolute inset-2 bg-gradient-to-b from-yellow-500 to-amber-600 rounded-full flex items-center justify-center">
+                <span class="material-icons text-white text-6xl drop-shadow-lg">vpn_key</span>
+            </div>
+        </div>
+
+        <!-- Reward Text -->
+        <div class="mb-8">
+            <div class="text-3xl font-bold text-yellow-400 mb-2">빙고 열쇠 1개 획득!</div>
+            <div class="text-gray-300">열쇠를 사용하여 빙고판을 열어보세요</div>
+        </div>
+
+        <!-- Current Key Count -->
+        <div class="bg-black/40 rounded-xl p-4 mb-6 border border-yellow-600/30">
+            <div class="flex items-center justify-center space-x-4">
+                <span class="material-icons text-yellow-400 text-3xl">vpn_key</span>
+                <div>
+                    <span class="text-gray-400">현재 보유 열쇠</span>
+                    <span class="text-2xl font-bold text-yellow-400 ml-2">3개</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex space-x-4">
+            <a href="01_bingo_main.html" class="flex-1 bg-gradient-to-b from-gray-600 to-gray-800 text-white py-4 rounded-xl text-lg font-bold border border-gray-500 text-center">
+                확인
+            </a>
+            <a href="01_bingo_main.html" class="flex-1 bg-gradient-to-b from-yellow-400 via-yellow-500 to-yellow-700 text-black py-4 rounded-xl text-lg font-bold shadow-lg">
+                <span class="flex items-center justify-center">
+                    <span class="material-icons mr-2">grid_view</span>
+                    빙고판 열기
+                </span>
+            </a>
+        </div>
+    </div>
+</div>
+
+</body></html>

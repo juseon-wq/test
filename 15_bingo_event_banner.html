@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>이벤트 배너 (로비)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Russo One"', 'sans-serif'],
+                    body: ['"Roboto"', 'sans-serif'],
+                },
+                colors: {
+                    primary: "#1a237e",
+                    "background-dark": "#050510",
+                    accent: {
+                        pink: "#ec4899",
+                        gold: "#fbbf24",
+                        cyan: "#06b6d4",
+                        purple: "#a855f7",
+                        red: "#ef4444",
+                        green: "#22c55e"
+                    }
+                },
+                backgroundImage: {
+                    'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    @keyframes glow {
+        0%, 100% { box-shadow: 0 0 10px rgba(251, 191, 36, 0.5); }
+        50% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.8); }
+    }
+    .float {
+        animation: float 2s ease-in-out infinite;
+    }
+    .glow {
+        animation: glow 2s infinite;
+    }
+</style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden flex flex-col select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+
+<!-- Header -->
+<header class="h-20 bg-black/40 backdrop-blur-sm border-b border-white/10 flex items-center justify-between px-6 z-50 shrink-0">
+    <div class="flex items-center space-x-4">
+        <button class="bg-gradient-to-b from-pink-500 to-pink-700 rounded-md px-3 py-2 shadow-lg border-t border-pink-400">
+            <span class="block text-xs font-bold leading-tight uppercase font-display">Game<br/>Menu</span>
+        </button>
+        <div class="relative w-12 h-12 rounded-full border-2 border-gray-500 bg-gray-800 overflow-hidden shadow-md">
+            <div class="w-full h-full bg-gradient-to-b from-gray-600 to-gray-800 flex items-center justify-center">
+                <span class="material-icons text-gray-400 text-2xl">person</span>
+            </div>
+        </div>
+        <div class="relative flex items-center bg-black/60 rounded-full border border-yellow-600/50 pl-2 pr-10 py-1.5 h-11">
+            <span class="text-yellow-400 material-icons text-2xl mr-2">monetization_on</span>
+            <span class="text-yellow-400 font-bold font-display text-xl">596.3K</span>
+        </div>
+    </div>
+    <div class="flex items-center space-x-4">
+        <button class="w-12 h-12 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center hover:bg-gray-700">
+            <span class="material-icons text-gray-300 text-2xl">settings</span>
+        </button>
+    </div>
+</header>
+
+<!-- Main Content -->
+<div class="flex-1 flex overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-72 flex flex-col bg-gradient-to-b from-blue-900/80 to-slate-900/90 border-r border-white/5 relative z-20 shrink-0">
+        <div class="h-40 flex flex-col items-center justify-center relative">
+            <div class="absolute inset-0 bg-blue-500/20 blur-xl"></div>
+            <div class="relative z-10 text-center">
+                <span class="material-icons text-7xl text-blue-400 drop-shadow-[0_0_10px_rgba(96,165,250,0.8)]">emoji_events</span> 
+                <h1 class="text-4xl font-display italic text-white tracking-tighter -mt-2">POKER</h1>
+            </div>
+        </div>
+        <div class="px-4 space-y-4 flex-1">
+            <button class="w-full bg-gradient-to-b from-blue-600 to-blue-800 border-t border-blue-400 rounded shadow-lg py-4">
+                <span class="block text-2xl font-display italic uppercase">Play Now!</span>
+                <span class="block text-sm text-blue-200">Cash Game</span>
+            </button>
+            <button class="w-full bg-gradient-to-b from-cyan-600 to-teal-800 border-t border-cyan-400 rounded shadow-lg py-4">
+                <span class="block text-xl font-display uppercase">Select Table</span>
+            </button>
+        </div>
+        
+        <!-- Event Banner in Sidebar -->
+        <div class="p-3">
+            <a href="01_bingo_main.html" class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-3 border border-pink-400 shadow-lg flex items-center relative overflow-visible cursor-pointer hover:brightness-110 transition-all glow">
+                <div class="absolute -top-5 -left-2 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full border border-white rotate-[-10deg] shadow-sm z-20">NEW</div>
+                <span class="text-3xl mr-3 float">🎑</span>
+                <div class="leading-tight">
+                    <div class="text-sm font-bold font-display text-white">추석맞이</div>
+                    <div class="text-sm font-bold font-display text-yellow-300">빙고 이벤트</div>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="flex-1 p-8 overflow-y-auto">
+        <!-- Event Section Header -->
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-display text-white flex items-center">
+                <span class="material-icons text-yellow-400 mr-2">celebration</span>
+                진행중인 이벤트
+            </h2>
+            <button class="text-gray-400 hover:text-white flex items-center">
+                <span>전체보기</span>
+                <span class="material-icons">chevron_right</span>
+            </button>
+        </div>
+
+        <!-- Event Banners Grid -->
+        <div class="grid grid-cols-3 gap-6">
+            
+            <!-- Bingo Event Banner - Featured -->
+            <a href="01_bingo_main.html" class="col-span-2 relative cursor-pointer group block">
+                <div class="h-64 bg-gradient-to-r from-purple-900 via-pink-900 to-orange-900 rounded-2xl border-2 border-yellow-400 shadow-[0_0_30px_rgba(251,191,36,0.4)] overflow-hidden relative glow">
+                    <!-- Background Pattern -->
+                    <div class="absolute inset-0 opacity-20">
+                        <div class="absolute top-4 left-8 text-6xl">🎑</div>
+                        <div class="absolute top-8 right-16 text-5xl">🌕</div>
+                        <div class="absolute bottom-8 left-1/4 text-4xl">🍂</div>
+                        <div class="absolute bottom-4 right-8 text-5xl">🎁</div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="absolute inset-0 flex items-center p-8">
+                        <div class="flex-1">
+                            <div class="inline-block bg-red-500 text-white text-sm font-bold px-3 py-1 rounded-full mb-3">
+                                🔥 HOT
+                            </div>
+                            <h3 class="text-4xl font-display text-white mb-2 drop-shadow-lg">
+                                🎑 추석맞이 빙고 이벤트
+                            </h3>
+                            <p class="text-lg text-gray-200 mb-4">
+                                미션을 완료하고 빙고판을 열어 풍성한 보상을 받아가세요!
+                            </p>
+                            <div class="flex items-center space-x-4">
+                                <div class="bg-black/50 rounded-lg px-4 py-2">
+                                    <span class="text-sm text-gray-400">이벤트 기간</span>
+                                    <span class="text-white font-bold ml-2">9.29 ~ 10.12</span>
+                                </div>
+                                <button class="bg-gradient-to-b from-yellow-400 to-yellow-600 text-black px-6 py-2 rounded-lg font-bold shadow-lg group-hover:shadow-[0_0_20px_rgba(251,191,36,0.6)] transition-all">
+                                    참여하기
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Bingo Preview -->
+                        <div class="w-48 h-48 bg-black/40 rounded-xl border border-purple-400 p-2 float">
+                            <div class="grid grid-cols-5 gap-1 h-full">
+                                <div class="bg-green-500 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-green-500 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-green-500 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-green-500 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-yellow-500 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-green-500 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                                <div class="bg-gray-600 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- NEW Badge -->
+                    <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full animate-pulse">
+                        NEW
+                    </div>
+                </div>
+            </a>
+
+            <!-- Other Event Banner -->
+            <div class="relative cursor-pointer group">
+                <div class="h-64 bg-gradient-to-b from-blue-900 to-indigo-950 rounded-2xl border border-blue-500 shadow-lg overflow-hidden">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                        <span class="text-5xl mb-4">🎰</span>
+                        <h3 class="text-2xl font-display text-white mb-2">일일 출석 이벤트</h3>
+                        <p class="text-sm text-gray-300 mb-4">매일 접속하고 보상 받기</p>
+                        <button class="bg-gradient-to-b from-blue-400 to-blue-600 text-white px-4 py-2 rounded-lg font-bold text-sm">
+                            참여하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- More Events Row -->
+        <div class="grid grid-cols-4 gap-4 mt-6">
+            <div class="h-32 bg-gradient-to-r from-green-900 to-emerald-900 rounded-xl border border-green-500 flex items-center justify-center cursor-pointer hover:brightness-110">
+                <div class="text-center">
+                    <span class="text-3xl">🎁</span>
+                    <div class="text-sm font-bold text-white mt-1">신규 유저 이벤트</div>
+                </div>
+            </div>
+            <div class="h-32 bg-gradient-to-r from-red-900 to-orange-900 rounded-xl border border-red-500 flex items-center justify-center cursor-pointer hover:brightness-110">
+                <div class="text-center">
+                    <span class="text-3xl">🏆</span>
+                    <div class="text-sm font-bold text-white mt-1">토너먼트</div>
+                </div>
+            </div>
+            <div class="h-32 bg-gradient-to-r from-purple-900 to-pink-900 rounded-xl border border-purple-500 flex items-center justify-center cursor-pointer hover:brightness-110">
+                <div class="text-center">
+                    <span class="text-3xl">💎</span>
+                    <div class="text-sm font-bold text-white mt-1">VIP 혜택</div>
+                </div>
+            </div>
+            <div class="h-32 bg-gradient-to-r from-cyan-900 to-blue-900 rounded-xl border border-cyan-500 flex items-center justify-center cursor-pointer hover:brightness-110">
+                <div class="text-center">
+                    <span class="text-3xl">🎲</span>
+                    <div class="text-sm font-bold text-white mt-1">럭키 룰렛</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- UI Description Label -->
+<div class="absolute bottom-8 left-8 bg-black/80 rounded-lg px-6 py-4 border border-white/20">
+    <div class="text-lg font-bold text-yellow-400 mb-2">이벤트 배너 (로비)</div>
+    <div class="text-sm text-gray-300 space-y-1">
+        <div>• 로비 이벤트 섹션에 빙고 이벤트 배너 노출</div>
+        <div>• 사이드바에도 이벤트 진입점 제공</div>
+        <div>• NEW/HOT 뱃지로 주목도 향상</div>
+        <div>• 배너 클릭 시 이벤트 메인 화면으로 이동</div>
+    </div>
+</div>
+
+</body></html>

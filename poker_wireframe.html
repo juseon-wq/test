@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, orientation=landscape" name="viewport"/>
+<title>Poker Game Home Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Russo One"', 'sans-serif'],
+                        body: ['"Roboto"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: "#1a237e",
+                        "background-light": "#1e293b",
+                        "background-dark": "#050510",
+                        accent: {
+                            pink: "#ec4899",
+                            gold: "#fbbf24",
+                            cyan: "#06b6d4",
+                            purple: "#a855f7",
+                            red: "#ef4444",
+                            green: "#22c55e"
+                        }
+                    },
+                    backgroundImage: {
+                        'cosmic-gradient': 'radial-gradient(circle at center, #1e1b4b 0%, #000000 100%)',
+                        'card-gloss': 'linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 100%)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1b4b; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95; 
+            border-radius: 4px;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px black;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+        .text-stroke-sm {
+            -webkit-text-stroke: 0.5px black;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 10px #3b82f6; }
+            50% { box-shadow: 0 0 20px #60a5fa; }
+        }
+        .animate-glow-blue {
+            animation: pulse-glow 2s infinite;
+        }
+        .bg-stripes {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 20px);
+        }
+        
+        /* Fixed 1920x1080 layout */
+        html, body {
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden flex flex-col select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+<!-- Header - height: 80px -->
+<header class="h-20 bg-black/40 backdrop-blur-sm border-b border-white/10 flex items-center justify-between px-4 z-50 shrink-0">
+<div class="flex items-center space-x-4">
+<button class="bg-gradient-to-b from-pink-500 to-pink-700 rounded-md px-3 py-2 shadow-lg border-t border-pink-400 active:scale-95 transition-transform">
+<span class="block text-xs font-bold leading-tight uppercase font-display">Game<br/>Menu</span>
+</button>
+<div class="relative w-12 h-12 rounded-full border-2 border-gray-500 bg-gray-800 overflow-hidden shadow-md">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1WPrMkT0XXNuwRGuRMLJGgcfmc9epQ0dfOMPvhU-GTrVlVS4I-46M062BZt7MZLFel1YnmP34z8SLPhLcrNt7kBU8rAYWrI2FUPRtE55SyUFwonCceeqI3kXMD9kPLpzknGy0NCSui7Y9qOugLKFmhiXygY9CGj2xWI0YfN4HtUm7E14jKtpUF-iwqbIUtzmddk29GTFcu230_S8iw1lmHZaNyovQi0aqf_191CaZEkQgDr94Rv89Els0Qt7CwXYsv_p8PrG3WQ"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 rounded-full border border-black"></div>
+</div>
+<div class="relative flex items-center bg-black/60 rounded-full border border-yellow-600/50 pl-2 pr-10 py-1.5 h-11">
+<span class="text-yellow-400 material-icons text-2xl mr-2">monetization_on</span>
+<span class="text-yellow-400 font-bold font-display text-xl tracking-wide">596.3K</span>
+<button class="absolute right-0 top-0 h-full bg-yellow-900/80 rounded-r-full px-3 border-l border-yellow-600 flex items-center justify-center">
+<span class="material-icons text-yellow-500 text-base">add</span>
+</button>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<button class="flex flex-col items-center justify-center bg-gradient-to-b from-yellow-300 via-yellow-500 to-yellow-700 px-8 py-2 rounded-sm shadow-[0_0_15px_rgba(234,179,8,0.6)] transform skew-x-[-10deg] border border-yellow-200">
+<div class="transform skew-x-[10deg] flex items-center space-x-2">
+<span class="material-icons text-red-600 text-base">redeem</span>
+<span class="font-display text-red-900 text-xl uppercase font-black tracking-tighter">Get Chips</span>
+</div>
+</button>
+<div class="flex bg-gradient-to-r from-green-600 to-green-400 px-4 py-1.5 rounded-sm skew-x-[-10deg] border border-green-300 shadow-lg">
+<div class="skew-x-[10deg] text-center leading-none">
+<span class="block text-xs font-bold text-green-900">NEW</span>
+<span class="block text-base font-black text-white italic">OFFER</span>
+</div>
+</div>
+<div class="flex bg-gradient-to-r from-red-600 to-orange-500 px-4 py-1.5 rounded-sm skew-x-[-10deg] border border-orange-300 shadow-lg relative overflow-hidden">
+<div class="skew-x-[10deg] text-center leading-none">
+<span class="block text-xs font-bold text-yellow-200">HOT</span>
+<span class="block text-base font-black text-white italic">HAND</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full bg-black/50 h-4 text-[10px] flex items-center justify-center">00:04:36</div>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative flex items-center bg-black/60 rounded-full border border-purple-600/50 pl-2 pr-12 py-1.5 h-11">
+<span class="text-purple-400 material-icons text-2xl mr-2">diamond</span>
+<span class="text-purple-300 font-bold font-display text-xl">0</span>
+<button class="absolute right-0 top-0 h-full bg-purple-900/80 rounded-r-full px-2 border-l border-purple-600 flex flex-col items-center justify-center w-12">
+<span class="text-[10px] leading-none text-white font-bold uppercase">Exchange</span>
+</button>
+</div>
+<button class="w-12 h-12 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center hover:bg-gray-700">
+<span class="material-icons text-gray-300 text-2xl">grid_view</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center hover:bg-gray-700">
+<span class="material-icons text-gray-300 text-2xl">settings</span>
+</button>
+</div>
+</header>
+
+<!-- Main Container - flex-1 -->
+<div class="flex flex-1 overflow-hidden relative">
+<!-- Sidebar - width: 280px -->
+<aside class="w-72 flex flex-col bg-gradient-to-b from-blue-900/80 to-slate-900/90 border-r border-white/5 relative z-20 shrink-0">
+<div class="h-40 flex flex-col items-center justify-center relative">
+<div class="absolute inset-0 bg-blue-500/20 blur-xl"></div>
+<div class="relative z-10 text-center">
+<span class="material-icons text-7xl text-blue-400 drop-shadow-[0_0_10px_rgba(96,165,250,0.8)]">emoji_events</span> 
+<h1 class="text-4xl font-display italic text-white text-stroke tracking-tighter -mt-2 drop-shadow-[0_0_5px_rgba(255,255,255,0.8)]">POKER</h1>
+</div>
+</div>
+<div class="px-4 space-y-4 flex-1">
+<button class="w-full bg-gradient-to-b from-blue-600 to-blue-800 border-t border-blue-400 rounded shadow-[0_0_15px_rgba(37,99,235,0.5)] py-4 group relative overflow-hidden">
+<div class="absolute inset-0 bg-card-gloss"></div>
+<span class="block text-2xl font-display italic uppercase">Play Now!</span>
+<span class="block text-sm text-blue-200">Cash Game</span>
+</button>
+<button class="w-full bg-gradient-to-b from-cyan-600 to-teal-800 border-t border-cyan-400 rounded shadow-lg py-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-card-gloss"></div>
+<span class="block text-xl font-display uppercase tracking-wide">Select Table</span>
+</button>
+</div>
+<div class="mt-auto p-3">
+<div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-3 border border-pink-400 shadow-lg flex items-center relative overflow-visible">
+<div class="absolute -top-5 -left-2 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full border border-white rotate-[-10deg] shadow-sm z-20">Free</div>
+<span class="material-icons text-pink-200 text-4xl mr-3 transform -rotate-12">campaign</span>
+<div class="leading-tight">
+<div class="text-base font-bold font-display text-white text-stroke-sm">NEWS &amp;</div>
+<div class="text-base font-bold font-display text-white text-stroke-sm">EVENT</div>
+</div>
+</div>
+</div>
+</aside>
+
+<!-- Main Content Area -->
+<main class="flex-1 overflow-x-auto overflow-y-hidden flex items-center p-8 space-x-6 bg-stripes bg-[length:20px_20px]">
+<!-- Cash Game Card -->
+<div class="w-80 h-full max-h-[500px] shrink-0 relative group cursor-pointer transition-transform hover:scale-[1.02]">
+<div class="absolute -top-4 left-0 bg-green-500 text-white text-sm font-bold px-4 py-1.5 skew-x-[-10deg] shadow-lg z-20 border border-green-300">Recommended</div>
+<div class="h-full w-full rounded-xl border-2 border-cyan-400 bg-gradient-to-b from-slate-800 to-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.4)] overflow-hidden flex flex-col relative">
+<div class="flex-1 bg-blue-900/30 relative flex items-center justify-center p-6">
+<div class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')]"></div>
+<div class="flex -space-x-5 transform rotate-6">
+<div class="w-14 h-20 bg-white rounded border border-gray-300 flex items-center justify-center text-black font-bold text-2xl shadow-md">10</div>
+<div class="w-14 h-20 bg-white rounded border border-gray-300 flex items-center justify-center text-red-600 font-bold text-2xl shadow-md">J</div>
+<div class="w-14 h-20 bg-white rounded border border-gray-300 flex items-center justify-center text-black font-bold text-2xl shadow-md">Q</div>
+<div class="w-14 h-20 bg-white rounded border border-gray-300 flex items-center justify-center text-red-600 font-bold text-2xl shadow-md">K</div>
+<div class="w-14 h-20 bg-white rounded border border-gray-300 flex items-center justify-center text-black font-bold text-2xl shadow-md">A</div>
+</div>
+</div>
+<div class="absolute bottom-0 w-full bg-gradient-to-t from-black via-black/80 to-transparent pt-16 pb-4 px-4 text-center">
+<h2 class="text-4xl font-display italic text-cyan-300 text-stroke drop-shadow-md mb-2">CASH<br/>GAME</h2>
+<div class="bg-black/60 rounded px-3 py-1.5 inline-block border border-white/10">
+<span class="text-sm text-gray-300 font-medium">BUY-IN 100K ~ 500K</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Mini Games Column -->
+<div class="w-80 h-full max-h-[500px] shrink-0 flex flex-col space-y-4 justify-center">
+<div class="flex-1 bg-gradient-to-r from-emerald-800 to-teal-900 rounded-lg border border-emerald-500 shadow-lg relative overflow-hidden group cursor-pointer hover:brightness-110">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+<div class="absolute top-3 left-3 w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center border border-pink-300 shadow-md">
+<span class="material-icons text-white text-base">arrow_downward</span>
+</div>
+<div class="flex items-center justify-center h-full">
+<h3 class="text-3xl font-display text-emerald-100 text-stroke drop-shadow-lg tracking-wide">BLACKJACK</h3>
+</div>
+</div>
+<div class="flex-1 bg-gradient-to-r from-red-900 to-orange-900 rounded-lg border border-red-500 shadow-lg relative overflow-hidden group cursor-pointer hover:brightness-110">
+<div class="absolute inset-0 bg-card-gloss"></div>
+<div class="absolute top-3 left-3 w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center border border-pink-300 shadow-md">
+<span class="material-icons text-white text-base">arrow_downward</span>
+</div>
+<div class="flex flex-col items-center justify-center h-full">
+<h3 class="text-2xl font-display text-yellow-100 text-stroke drop-shadow-lg tracking-tight">GAME <span class="text-yellow-400 italic">of</span> STARS</h3>
+<span class="bg-purple-600 text-xs px-3 rounded-full mt-2 border border-purple-400">GET GEMS</span>
+</div>
+</div>
+<div class="flex-1 bg-gradient-to-r from-purple-800 to-indigo-900 rounded-lg border border-purple-500 shadow-lg relative overflow-hidden group cursor-pointer hover:brightness-110">
+<div class="absolute inset-0 bg-card-gloss"></div>
+<div class="absolute top-3 left-3 w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center border border-pink-300 shadow-md">
+<span class="material-icons text-white text-base">arrow_downward</span>
+</div>
+<div class="flex items-center justify-center h-full">
+<h3 class="text-4xl font-display italic text-pink-200 text-stroke drop-shadow-[0_0_5px_rgba(236,72,153,0.8)]">Slots</h3>
+</div>
+</div>
+</div>
+
+<!-- Sit & Go Card -->
+<div class="w-80 h-full max-h-[500px] shrink-0 relative group cursor-pointer transition-transform hover:scale-[1.02]">
+<div class="absolute -top-4 left-0 bg-green-500 text-white text-sm font-bold px-4 py-1.5 skew-x-[-10deg] shadow-lg z-20 border border-green-300">Recommended</div>
+<div class="h-full w-full rounded-xl border-2 border-red-500 bg-gradient-to-b from-red-950 to-black shadow-[0_0_20px_rgba(239,68,68,0.4)] overflow-hidden flex flex-col relative">
+<div class="absolute inset-0 opacity-50 bg-[url('https://images.unsplash.com/photo-1511193311914-0346f16caa77?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80')] bg-cover bg-center mix-blend-overlay"></div>
+<div class="flex-1 flex flex-col items-center justify-center pt-10 relative z-10">
+<h2 class="text-4xl font-display italic text-white text-stroke drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">SIT &amp; GO</h2>
+</div>
+<div class="bg-gradient-to-t from-red-900 to-transparent p-5 text-center relative z-10">
+<div class="text-5xl font-bold text-white drop-shadow-md">1M</div>
+<div class="text-sm text-red-200 font-medium uppercase mb-3">1st Prize</div>
+<div class="bg-black/80 rounded px-3 py-1.5 inline-block border border-red-500/50 w-full mb-3">
+<span class="text-sm text-gray-300 font-medium uppercase">Buy-In 400K</span>
+</div>
+</div>
+<div class="bg-gradient-to-r from-orange-600 to-red-600 h-10 flex items-center justify-center px-2 relative z-10">
+<div class="absolute -left-3 bottom-0 w-12 h-12 bg-yellow-500 rounded-full border-2 border-white flex items-center justify-center shadow-lg z-20">
+<span class="material-icons text-black text-base">emoji_events</span>
+</div>
+<span class="text-xs font-bold text-white uppercase ml-6">up to 75 RP collectible</span>
+</div>
+</div>
+</div>
+
+<!-- Faded Sit & Go Card -->
+<div class="w-80 h-full max-h-[500px] shrink-0 relative opacity-60">
+<div class="h-full w-full rounded-xl border-2 border-yellow-500 bg-gradient-to-b from-yellow-900 to-black shadow-lg overflow-hidden flex flex-col relative">
+<div class="flex-1 flex flex-col items-center justify-center pt-10">
+<h2 class="text-4xl font-display italic text-white text-stroke">SIT &amp; GO</h2>
+</div>
+<div class="bg-gradient-to-t from-yellow-900 to-transparent p-5 text-center">
+<div class="text-5xl font-bold text-yellow-400">125M</div>
+<div class="text-sm text-yellow-200 font-medium uppercase mb-3">1st Prize</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<!-- Footer - height: 100px -->
+<footer class="h-24 bg-black border-t border-white/10 shrink-0 flex items-center px-6 justify-between relative z-50">
+<div class="flex items-center space-x-6">
+<div class="flex flex-col items-center group cursor-pointer w-20">
+<div class="w-12 h-12 rounded-lg bg-gray-900 border border-gray-700 flex items-center justify-center group-hover:border-purple-500 transition-colors">
+<span class="material-icons text-purple-400 text-3xl">diamond</span>
+</div>
+<span class="text-xs text-gray-400 font-bold mt-1.5 uppercase group-hover:text-purple-400">Gem Hub</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer w-20">
+<div class="w-12 h-12 rounded-lg bg-gray-900 border border-gray-700 flex items-center justify-center group-hover:border-blue-500 transition-colors">
+<span class="material-icons text-blue-400 text-3xl">style</span>
+</div>
+<button class="bg-yellow-500 text-black text-xs font-bold px-4 py-1 rounded-full -mt-2 z-10 border border-white">GET</button>
+</div>
+        <a href="01_bingo_main.html" class="flex flex-col items-center group cursor-pointer w-20 relative">
+            <div class="w-12 h-12 rounded-lg bg-gray-900 border border-gray-700 flex items-center justify-center group-hover:border-red-500 transition-colors">
+                <span class="material-icons text-red-500 text-3xl">casino</span>
+            </div>
+            <div class="absolute bottom-5 right-3 bg-pink-500 rounded-full w-5 h-5 flex items-center justify-center border border-white animate-bounce">
+                <span class="material-icons text-white text-xs">arrow_downward</span>
+            </div>
+            <span class="text-xs text-gray-400 font-bold mt-1.5 uppercase group-hover:text-red-400">Event</span>
+        </a>
+<div class="flex flex-col items-center group cursor-pointer w-20">
+<div class="w-12 h-12 rounded-lg bg-gray-900 border border-gray-700 flex items-center justify-center group-hover:border-white transition-colors">
+<span class="material-icons text-gray-300 text-3xl">shield</span>
+</div>
+<div class="flex flex-col items-center leading-none mt-1.5">
+<span class="text-[10px] text-gray-400 font-bold">12th</span>
+<span class="text-[10px] text-gray-400 font-bold uppercase">League</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative border-2 border-yellow-500/50 rounded-xl bg-gradient-to-b from-gray-900 to-black px-4 py-2 flex items-center space-x-4 shadow-[0_0_15px_rgba(234,179,8,0.2)]">
+<div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-black px-2">
+<span class="text-yellow-400 text-xs font-bold italic uppercase">Free Zone</span>
+</div>
+<div class="flex flex-col items-center justify-center w-20 cursor-pointer">
+<div class="relative">
+<span class="material-icons text-yellow-500 text-4xl">savings</span>
+<div class="absolute bottom-0 right-0 bg-black rounded-full border border-yellow-500">
+<span class="material-icons text-white text-xs">play_arrow</span>
+</div>
+</div>
+<span class="text-[10px] font-bold text-white mt-1.5">FREE CHIPS</span>
+</div>
+<div class="w-px h-10 bg-gray-700"></div>
+<div class="flex flex-col items-center justify-center w-24 cursor-pointer">
+<div class="w-10 h-10 rounded-full border-2 border-white relative overflow-hidden animate-spin-slow">
+<div class="absolute top-0 left-0 w-full h-full bg-[conic-gradient(at_center,red_0deg,orange_60deg,yellow_120deg,green_180deg,blue_240deg,purple_300deg,red_360deg)]"></div>
+</div>
+<div class="bg-black border border-yellow-600 rounded px-2 mt-1.5">
+<span class="text-[10px] text-yellow-400 font-mono">00:28:25</span>
+</div>
+</div>
+</div>
+<button class="w-12 h-12 rounded-full bg-blue-600 border-2 border-blue-400 flex items-center justify-center shadow-lg hover:bg-blue-500 active:scale-95 transition-transform">
+<span class="material-icons text-white text-2xl">keyboard_arrow_up</span>
+</button>
+</div>
+</footer>
+
+</body></html>
