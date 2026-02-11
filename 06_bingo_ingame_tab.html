@@ -35,16 +35,56 @@
     };
 </script>
 <style>
+    /* Responsive 16:9 layout */
     html, body {
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
         margin: 0;
         padding: 0;
+        overflow: hidden;
+        background: #050510;
+    }
+    .game-frame {
+        width: 100vw;
+        height: 100vh;
+        max-height: 600px;
+        aspect-ratio: 16 / 9;
+        margin: 0 auto;
+        overflow: hidden;
+        position: relative;
+    }
+    @media (min-aspect-ratio: 16/9) {
+        .game-frame {
+            width: auto;
+            height: 100vh;
+            max-height: 600px;
+        }
+    }
+    .game-content {
+        width: 1920px;
+        height: 1080px;
+        transform-origin: top left;
+        position: absolute;
+        top: 0;
+        left: 0;
     }
 </style>
+<script>
+    function scaleContent() {
+        const frame = document.querySelector('.game-frame');
+        const content = document.querySelector('.game-content');
+        if (frame && content) {
+            const scaleX = frame.offsetWidth / 1920;
+            const scaleY = frame.offsetHeight / 1080;
+            const scale = Math.min(scaleX, scaleY);
+            content.style.transform = `scale(${scale})`;
+        }
+    }
+    window.addEventListener('load', scaleContent);
+    window.addEventListener('resize', scaleContent);
+</script>
 </head>
-<body class="bg-background-dark text-white font-body overflow-hidden select-none bg-cosmic-gradient" style="width: 1920px; height: 1080px;">
+<body class="bg-background-dark">
+<div class="game-frame">
+<div class="game-content bg-cosmic-gradient text-white font-body overflow-hidden  select-none">
 
 <!-- Simulated Game Screen Background -->
 <div class="absolute inset-0 bg-gradient-to-b from-green-900 to-green-950">
@@ -212,4 +252,6 @@
     </div>
 </div>
 
+</div>
+</div>
 </body></html>
